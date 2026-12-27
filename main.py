@@ -47,7 +47,8 @@ if user_profile_choice not in avaible_profiles:
     if default_profile in avaible_profiles:
         user_profile_choice = default_profile
     else:
-        profile_folder.write_text(
+        new_default_profile = profile_folder / f"{default_profile}.lua"
+        new_default_profile.write_text(
             """
             hl.config({
                 animations = { enabled = true },
