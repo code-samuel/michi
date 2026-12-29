@@ -22,7 +22,7 @@ user_profile_choice = input()
 profile = validate_profile(
     user_profile_choice, default_profile, profile_folder, avaible_profiles
 )
-theme = validate_theme(user_profile_choice, default_theme, avaible_themes)
+theme = validate_theme(user_theme_choice, default_theme, avaible_themes)
 
 for item in config_elements:
     if "current-profile" in item.stem:

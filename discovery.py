@@ -9,12 +9,12 @@ def discover_themes(theme_folder: Path):
     return avaible_themes
 
 
-def discover_profiles(theme_folder: Path):
+def discover_profiles(profile_folder: Path):
     avaible_profiles = []
-    for item in theme_folder.rglob("*.lua"):
+    for item in profile_folder.rglob("*.lua"):
         if (
             item.is_file()
-            and item.parent == theme_folder
+            and item.parent == profile_folder
             and item.stem != "current-profile"
         ):
             avaible_profiles.append(item.stem)
