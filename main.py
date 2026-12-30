@@ -1,4 +1,10 @@
-from discovery import discover_themes, discover_profiles, get_config_elements
+from discovery import (
+    discover_themes,
+    discover_profiles,
+    get_config_elements,
+    get_current_profile,
+    get_current_theme,
+)
 from manager import validate_profile, validate_theme
 from pathlib import Path
 
@@ -24,10 +30,9 @@ profile = validate_profile(
 )
 theme = validate_theme(user_theme_choice, default_theme, avaible_themes)
 
-for item in config_elements:
-    if "current-profile" in item.stem:
-        profile_file = item
-        profile_file.write_text(f'return "{profile}"', encoding="utf-8")
-    if "current-theme" in item.stem:
-        theme_file = item
-        theme_file.write_text(f'return "{theme}"', encoding="utf-8")
+
+current_profile_file, current_profile = get_current_profile(config_elements)
+current_profile_file.write_text(f'return "{profile}"', encoding="utf-8")
+
+current_theme_file, current_theme = get_current_theme(config_elements)
+current_theme_file.write_text(f'return "{theme}"', encoding="utf-8")

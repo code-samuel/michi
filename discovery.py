@@ -27,3 +27,21 @@ def get_config_elements(config_folder: Path):
         if item.is_file():
             config_elements.append(item)
     return config_elements
+
+
+def get_current_profile(config_elements):
+    profile_file = None
+    for item in config_elements:
+        if "current-profile" == item.stem:
+            profile_file = item
+    current_profile = profile_file.read_text(encoding="utf-8")
+    return profile_file, current_profile
+
+
+def get_current_theme(config_elements):
+    theme_file = Path()
+    for item in config_elements:
+        if "current-theme" == item.stem:
+            theme_file = item
+    current_theme = theme_file.read_text(encoding="utf-8")
+    return theme_file, current_theme
