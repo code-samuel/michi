@@ -30,7 +30,10 @@ def get_config_elements(config_folder: Path):
 
 
 def get_current_profile(config_elements):
-    profile_file = None
+    profile_file = Path.home() / ".config" / "profiles" / "current-profile.lua"
+    if profile_file.exists() and profile_file.is_file():
+        current_profile = profile_file.read_text(encoding="utf-8")
+        return profile_file, current_profile
     for item in config_elements:
         if "current-profile" == item.stem:
             profile_file = item
@@ -39,7 +42,10 @@ def get_current_profile(config_elements):
 
 
 def get_current_theme(config_elements):
-    theme_file = Path()
+    theme_file = Path.home() / ".config" / "themes" / "current-theme.lua"
+    if theme_file.exists and theme_file.is_file():
+        current_theme = theme_file.read_text(encoding="utf-8")
+        return theme_file, current_theme
     for item in config_elements:
         if "current-theme" == item.stem:
             theme_file = item
