@@ -30,10 +30,13 @@ def get_config_elements(config_folder: Path):
 
 
 def get_current_profile(config_elements):
-    profile_file = Path.home() / ".config" / "profiles" / "current-profile.lua"
+    profile_file = Path.home() / ".config" / "hypr" / "profiles" / "current-profile.lua"
     if profile_file.exists() and profile_file.is_file():
+        print("Current profile found at preferred path")
         current_profile = profile_file.read_text(encoding="utf-8")
         return profile_file, current_profile
+
+    print("Current profile not found at preferred path. Using fallback.")
     for item in config_elements:
         if "current-profile" == item.stem:
             profile_file = item
@@ -42,10 +45,13 @@ def get_current_profile(config_elements):
 
 
 def get_current_theme(config_elements):
-    theme_file = Path.home() / ".config" / "themes" / "current-theme.lua"
+    theme_file = Path.home() / ".config" / "hypr" / "themes" / "current-theme.lua"
     if theme_file.exists and theme_file.is_file():
+        print("Current theme found at preferred path")
         current_theme = theme_file.read_text(encoding="utf-8")
         return theme_file, current_theme
+
+    print("Current theme not found at preferred path. Using fallback.")
     for item in config_elements:
         if "current-theme" == item.stem:
             theme_file = item
