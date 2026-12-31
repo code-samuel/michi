@@ -46,7 +46,7 @@ def get_current_profile(config_elements):
 
 def get_current_theme(config_elements):
     theme_file = Path.home() / ".config" / "hypr" / "themes" / "current-theme.lua"
-    if theme_file.exists and theme_file.is_file():
+    if theme_file.exists() and theme_file.is_file():
         print("Current theme found at preferred path")
         current_theme = theme_file.read_text(encoding="utf-8")
         return theme_file, current_theme
