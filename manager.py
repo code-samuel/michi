@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 
 
 def validate_profile(
@@ -21,6 +22,11 @@ def validate_theme(user_theme_choice, default_theme, avaible_themes):
         print("Setting theme to default")
         return default_theme
     return user_theme_choice
+
+
+def apply_theme(theme_data: dict):
+    for components in theme_data["components"]:
+        print(components)
 
 
 def create_default_profile(profile_folder, default_profile):
